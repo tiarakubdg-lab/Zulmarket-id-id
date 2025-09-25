@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PAYMENT BY ZULL MARKET 💸</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-overlay: rgba(3,6,11,0.66);
+    --card: rgba(12,14,17,0.82);
+    --muted: #a8b3c7;
+    --accent: #8b5cf6;
+    --accent2: #ff5c8a;
+    --success: #22c55e;
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#eaf2ff}
+  html,body{height:100%;margin:0;background:#000}
+  /* wallpaper background - replace wallpaper.jpg with your image or URL */
+  body{
+    background-image: url('wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  /* dark overlay so content stays readable */
+  body::before{
+    content:"";position:fixed;inset:0;background:linear-gradient(180deg,var(--bg-overlay), rgba(0,0,0,0.6));z-index:0;
+  }
+
+  .wrap{
+    position:relative;z-index:2;max-width:1000px;margin:36px auto;padding:22px;
+  }
+
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius:calc(var(--radius) + 4px);
+    padding:22px;
+    box-shadow: 0 12px 50px rgba(2,6,23,0.75);
+    border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+  }
+
+  header{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .logo{width:68px;height:68px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px;box-shadow:0 8px 30px rgba(139,92,246,0.12)}
+  header h1{margin:0;font-size:20px}
+  header p{margin:0;color:var(--muted);font-size:13px}
+
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  @media (max-width:880px){ .grid{grid-template-columns:1fr; } .qbox img{width:60%;} }
+
+  /* left column */
+  .left{padding:6px}
+  .store{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .store .icon{width:56px;height:56px;border-radius:10px;background:#0b0c0d;display:grid;place-items:center;font-weight:800}
+  .store h2{margin:0}
+  .store small{color:var(--muted);font-size:13px}
+
+  .method{
+    background:var(--card);
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.03);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .meta .label{font-weight:800;font-size:15px}
+  .meta .number{margin-top:6px;font-weight:800;letter-spacing:1px;font-size:18px}
+  .meta .owner{margin-top:6px;color:var(--muted);font-size:13px}
+
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn{
+    border:0;padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:transparent;color:#eaf2ff;border:1px solid rgba(255,255,255,0.04)
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0}
+  .btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted)}
+  .note{margin-top:12px;color:var(--muted);font-size:14px}
+
+  /* right column (qris + groups) */
+  .qbox{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;border-radius:12px}
+  .qbox img{width:240px;height:240px;object-fit:contain;border-radius:10px;border:10px solid #fff;padding:8px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+  .qbox .txt{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+  .qbox .links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .link{display:inline-flex;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;color:#fff;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02)}
+  .link.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0}
+  .group-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;width:100%;}
+
+  .small{font-size:13px;color:var(--muted)}
+
+  footer{margin-top:16px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* toast */
+  .toast{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--success),#16a34a);color:#04210b;padding:10px 14px;border-radius:10px;display:none;box-shadow:0 10px 30px rgba(2,6,23,0.7);z-index:9999}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel" role="main">
+      <header>
+        <div class="logo">ZM</div>
+        <div>
+          <h1>PAYMENT BY ZULL MARKET 💸</h1>
+          <p>Transfer via DANA — pastikan kirim bukti TF</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- LEFT -->
+        <div class="left" aria-live="polite">
+          <div class="store">
+            <div class="icon">ZM</div>
+            <div>
+              <h2>ZULL MARKET</h2>
+              <small>Metode pembayaran resmi</small>
+            </div>
+          </div>
+
+          <div class="method" role="group" aria-label="DANA">
+            <div class="meta">
+              <div class="label">DANA</div>
+              <div class="number" id="dana-number">081252246416</div>
+              <div class="owner">NAMA: SITINAYAH</div>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" onclick="copyNumber('#dana-number')">Salin</button>
+              <a class="btn" href="tel:+6281252246416">Panggil</a>
+              <a class="btn" id="wa-send" href="https://wa.me/6281252246416?text=Halo%20Siti,%20saya%20sudah%20transfer%20untuk%20pesanan%20saya" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>NOTE:</strong> Jangan lupa kirim <strong>bukti TF</strong> ya 🙏. Setelah transfer, kirim bukti melalui tombol WhatsApp atau gabung grup.
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="qbox" aria-label="QRIS & Grup">
+          <!-- Replace qris.png with your QR image or URL -->
+          <img id="qris-img" src="qris.png" alt="QRIS - scan untuk bayar (https://www.imghippo.com/i/JtTC7570HLw.jpg">
+          <div class="txt">Scan untuk membayar via QRIS</div>
+
+          <div class="links">
+            <a id="open-qris" class="link primary" href="qris.png" target="_blank" rel="noopener">Buka QRIS</a>
+            <a id="download-qris" class="link" href="qris.png" download="qris-zullmarket.png">Download QR</a>
+          </div>
+
+          <div class="group-list">
+            <a class="link" href="https://chat.whatsapp.com/BenHDitZ6ogCDHk0OyIyLf?mode=ems_copy_t" target="_blank" rel="noopener">Buka Grup JB 1</a>
+            <a class="link" href="https://chat.whatsapp.com/Cuxb32xTsHnGx7Cen2Y3sy?mode=ems_copy_t" target="_blank" rel="noopener">Buka Grup JB 2</a>
+            <div class="small">Klik grup untuk masuk — baca aturan setelah bergabung.</div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        Butuh bantuan? Hubungi admin ZULL MARKET
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Disalin</div>
+
+<script>
+  // copy number to clipboard with toast
+  function copyNumber(selector){
+    const el = document.querySelector(selector);
+    if(!el) return;
+    const text = el.textContent.trim();
+    if(!text) return;
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=> showToast('Nomor disalin: ' + text)).catch(()=> fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Nomor disalin: ' + text);
+    } catch(e){
+      alert('Salin manual: ' + text);
+    }
+    ta.remove();
+  }
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    t.style.opacity = '1';
+    setTimeout(()=>{ t.style.transition='opacity 400ms'; t.style.opacity='0'; }, 1400);
+    setTimeout(()=>{ t.style.display='none'; t.style.transition=''; }, 2000);
+  }
+
+  // if QR image is missing, show placeholder and disable links
+  window.addEventListener('load', ()=>{
+    const img = document.getElementById('qris-img');
+    img.addEventListener('error', ()=>{
+      img.src = ',' + btoa(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'>
+          <rect width='100%' height='100%' fill='#111'/>
+          <g fill='#888'>
+            <rect x='60' y='60' width='150' height='150' rx='12'/>
+            <rect x='390' y='60' width='150' height='150' rx='12'/>
+            <rect x='60' y='390' width='150' height='150' rx='12'/>
+            <text x='300' y='320' font-size='20' font-family='Inter,Arial' text-anchor='middle' fill='#bbb'>QRIS image not found</text>
+          </g>
+        </svg>`
+      );
+      document.getElementById('open-qris').href = '#';
+      document.getElementById('download-qris').removeAttribute('href');
+    });
+  });
+</script>
+</body>
+</html>
